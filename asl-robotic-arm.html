@@ -47,18 +47,28 @@
                 <dl class="facts">
                     <div><dt>Timeline</dt><dd>2024 to 2025</dd></div>
                     <div><dt>Role</dt><dd>Solo: design, math, build and code</dd></div>
-                    <div><dt>Hardware</dt><dd>3 servos, 1 base motor, camera</dd></div>
-                    <div><dt>Software</dt><dd>Python, YOLOv8, Fusion 360</dd></div>
+                    <div><dt>Hardware</dt><dd>Jetson Nano, Arduino Mega, 3 servos, base motor, camera</dd></div>
+                    <div><dt>Software</dt><dd>Python, YOLOv8, Fusion 360, EasyEDA</dd></div>
                 </dl>
 
                 <nav class="toc" aria-label="On this page">
                     <a href="#how">How it works</a>
                     <a href="#design">The design</a>
+                    <a href="#electronics">Electronics</a>
                     <a href="#ik">Inverse kinematics</a>
                     <a href="#motion">Smooth motion</a>
                     <a href="#vision">Vision model</a>
                     <a href="#results">Results</a>
                 </nav>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="media-grid" style="margin-top: 0;">
+                    <figure class="photo natural"><img src="images/asl-arm-fair-closeup.jpg" alt="The finished black 3D-printed arm on the science fair table, with a marker held at the end of the arm and braided cable running to the base" width="787" height="1400" loading="lazy"><figcaption>The finished arm at the science fair</figcaption></figure>
+                    <figure class="photo natural"><img src="images/asl-arm-bench-test.jpg" alt="An earlier version of the arm on a desk holding a pencil, with servo wires running to the base and the electronics exposed" width="1050" height="1400" loading="lazy"><figcaption>An early bench test with a pencil, before the wiring was cleaned up</figcaption></figure>
+                </div>
             </div>
         </section>
 
@@ -98,6 +108,26 @@
             </div>
         </section>
 
+        <section class="section" id="electronics">
+            <div class="wrap">
+                <h2>Electronics</h2>
+                <p class="measure">I drew the full wiring schematic in EasyEDA before building. A Jetson Nano runs the vision model on the camera feed, and an Arduino Mega 2560 drives the joints.</p>
+                <figure class="photo natural" style="margin-top: 1.5rem;"><img src="images/asl-arm-schematic.png" alt="EasyEDA wiring schematic: a 12 V battery feeding an L298N motor driver for the base motor and a 12 V to 5 V converter powering three servos and a Jetson Nano; an Arduino Mega 2560 sends PWM to the servos and motor driver and reads the base motor's encoder; the camera connects to the Jetson Nano over USB" width="1169" height="828" loading="lazy"><figcaption>Full wiring schematic, drawn in EasyEDA</figcaption></figure>
+                <div class="two-col" style="align-items: start;">
+                    <div>
+                        <h3>How it's wired</h3>
+                        <ul class="plain">
+                            <li><strong>Power:</strong> one 12 V battery. It feeds the L298N motor driver directly, and a 12 V to 5 V converter powers the three servos and the Jetson Nano.</li>
+                            <li><strong>Base:</strong> a DC motor with an encoder, driven by the L298N. The Arduino reads the encoder to know the base angle.</li>
+                            <li><strong>Arm:</strong> shoulder, elbow and pen servos, each on its own Arduino PWM pin.</li>
+                            <li><strong>Vision:</strong> the camera plugs into the Jetson Nano over USB.</li>
+                        </ul>
+                    </div>
+                    <figure class="photo natural"><img src="images/asl-arm-base-cad.png" alt="Fusion 360 model of the base enclosure with the top removed, showing the motor driver with its heatsink, the Arduino Mega and the base motor standing upright" width="896" height="564" loading="lazy"><figcaption>The base enclosure in CAD: motor driver, Arduino Mega and the base motor</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="ik">
             <div class="wrap">
                 <h2>Inverse kinematics</h2>
@@ -119,6 +149,7 @@
                         <p class="note">Φ<sub>1</sub> and Φ<sub>3</sub> come from the law of cosines on the L<sub>1</sub>, L<sub>2</sub>, r<sub>3</sub> triangle. A two-link arm has two valid answers, elbow-up and elbow-down, and these equations pick one consistently.</p>
                     </div>
                 </div>
+                <figure class="photo natural" style="margin-top: 1.75rem; max-width: 24rem;"><img src="images/asl-arm-ik-sketch.jpg" alt="Hand-drawn sketch on graph paper of the arm's two links, servo 1 and servo 2, the angles theta1, theta2 and beta, and the distance r to a target point at (4, 0)" width="900" height="1200" loading="lazy"><figcaption>Where it started: working out the angles on graph paper</figcaption></figure>
             </div>
         </section>
 
@@ -155,6 +186,7 @@
         <section class="section" id="results">
             <div class="wrap">
                 <h2>Results and what's next</h2>
+                <figure class="photo natural" style="margin-bottom: 1.75rem;"><img src="images/asl-arm-fair-booth.jpg" alt="My science fair booth: a tri-fold board titled Translating American Sign Language Alphabets Into Handwriting Using Inverse Kinematics, with the arm, a laptop, an ASL alphabet chart and my lab notebook on the table" width="1800" height="1013" loading="lazy"><figcaption>My booth at the science fair</figcaption></figure>
                 <div class="two-col" style="align-items: start;">
                     <div>
                         <h3>What worked</h3>
