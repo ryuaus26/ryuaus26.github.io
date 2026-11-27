@@ -154,6 +154,13 @@ a:hover { color: var(--blue-dark); }
     .project-list li { grid-template-columns: 16rem 1fr; }
 }
 
+.status {
+    display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.6rem;
+    background: var(--tint); color: var(--blue-dark); border: 1px solid var(--blue);
+    border-radius: 999px; font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+}
+.subhead { font-size: clamp(1.4rem, 3vw, 1.75rem); margin-top: 3rem; }
+
 /* ---------- Experience and skills ---------- */
 
 .roles { list-style: none; margin: 0; padding: 0; }
