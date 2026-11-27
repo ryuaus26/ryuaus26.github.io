@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Austin Ryu - Mechanical Engineering, Cornell University</title>
-    <meta name="description" content="Austin Ryu is a Mechanical Engineering student at Cornell University (Class of 2030) who builds robots that see the world and act on it.">
+    <meta name="description" content="Austin Ryu is a Mechanical Engineering student at Cornell University (Class of 2030) building an autonomous trash-picking robot.">
     <meta property="og:title" content="Austin Ryu">
     <meta property="og:description" content="Mechanical Engineering at Cornell University. Robots that see the world and act on it.">
     <meta property="og:image" content="https://productreview63.wordpress.com/wp-content/uploads/2024/08/17f8a243-db8d-4138-b135-c8b8c4860f54.jpg">
@@ -34,15 +34,61 @@
             <div class="wrap">
                 <h1>Hi, I'm Austin Ryu.</h1>
                 <p class="affiliation">Mechanical Engineering, Cornell University, Class of 2030</p>
-                <p class="intro">I build robots that see the world and act on it: a trash-collecting rover, a robotic arm that writes out sign language, and the electrical systems of a two-time FRC World Championship team.</p>
+                <p class="intro">I'm building a robot that finds litter and picks it up on its own. It's my main project and it isn't finished: it can spot trash and line itself up on it, and I'm now working on the autonomous planning in ROS that will let it complete a pickup without help.</p>
+                <p class="measure muted">I've also built a <a href="asl-robotic-arm.html">robotic arm that writes out sign language</a>, and led electrical design for a two-time FRC World Championship team.</p>
                 <div class="actions">
-                    <a class="btn btn-solid" href="#projects">See my projects</a>
+                    <a class="btn btn-solid" href="trash-picking-robot.html">Follow the robot build</a>
                     <a class="btn btn-outline" href="mailto:yunryu1217@gmail.com">Email me</a>
                 </div>
                 <ul class="links">
                     <li><a href="https://github.com/ryuaus26" target="_blank" rel="noopener">GitHub</a></li>
                     <li><a href="https://www.linkedin.com/in/austin-ryu-277629241/" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="Austin-Ryu-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="wrap">
+                <h2>The robot I'm building</h2>
+
+                <article class="feature">
+                    <a href="trash-picking-robot.html" tabindex="-1" aria-hidden="true">
+                        <img src="images/17f8a243-db8d-4138-b135-c8b8c4860f54.jpg" alt="" width="1024" height="576">
+                    </a>
+                    <div class="feature-body">
+                        <p class="project-meta">Main project, 2023 to now <span class="status">In progress</span></p>
+                        <h3>Autonomous Trash-Picking Robot</h3>
+                        <p>A robot meant to find litter with YOLOv8 and a depth camera, drive to it and pick it up. Three prototypes so far, built and coded solo. Detection and targeting work; autonomous planning in ROS is the problem I'm solving now.</p>
+                        <p class="tools">Jetson Nano, Arduino, OAK-D Lite, Fusion 360, 3D printing</p>
+                        <div class="actions">
+                            <a class="btn btn-solid" href="trash-picking-robot.html">Read the build log</a>
+                        </div>
+                    </div>
+                </article>
+
+                <h2 class="subhead">Other projects</h2>
+                <ul class="project-list">
+                    <li>
+                        <div>
+                            <h3><a href="asl-robotic-arm.html">ASL Writing Robotic Arm</a></h3>
+                            <p class="project-meta">2024 to 2025<br>WSSEF Judge's Honorable Mention</p>
+                        </div>
+                        <div>
+                            <p>A 4-DOF robotic arm that reads ASL letters with a fine-tuned YOLOv8 model (about 0.90 mAP50-95) and writes them out by hand, using inverse kinematics I derived to move the pen.</p>
+                            <p><a href="asl-robotic-arm.html">Read the write-up</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>LiftAscend</h3>
+                            <p class="project-meta">2024 to 2025<br>Congressional App Challenge</p>
+                        </div>
+                        <div>
+                            <p>A powerlifting progress tracker with a real-time Firebase backend. It grew to 250+ users at its peak.</p>
+                            <p><a href="https://liftascend.web.app" target="_blank" rel="noopener">Visit liftascend.web.app</a></p>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -64,50 +110,6 @@
                         <p>Away from the workbench I powerlift: I hold a USAPL national squat record (Teen 2, 100 kg). I also captained varsity swim.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="section" id="projects">
-            <div class="wrap">
-                <h2>Projects</h2>
-
-                <article class="feature">
-                    <a href="trash-picking-robot.html" tabindex="-1" aria-hidden="true">
-                        <img src="images/17f8a243-db8d-4138-b135-c8b8c4860f54.jpg" alt="" width="1024" height="576">
-                    </a>
-                    <div class="feature-body">
-                        <p class="project-meta">Personal project, 2023 to 2024</p>
-                        <h3>Autonomous Trash-Picking Robot</h3>
-                        <p>Finds litter with YOLOv8 and a depth camera, drives to it and picks it up. Three prototypes, built and coded solo, documented from first failure to final design.</p>
-                        <p class="tools">Jetson Nano, Arduino, OAK-D Lite, Fusion 360, 3D printing</p>
-                        <div class="actions">
-                            <a class="btn btn-solid" href="trash-picking-robot.html">See how it evolved</a>
-                        </div>
-                    </div>
-                </article>
-
-                <ul class="project-list">
-                    <li>
-                        <div>
-                            <h3>ASL Writing Robotic Arm</h3>
-                            <p class="project-meta">2024 to 2025<br>WSSEF Judge's Honorable Mention</p>
-                        </div>
-                        <div>
-                            <p>A robotic arm that reads ASL gestures with a vision model and writes them out as handwritten text, using inverse kinematics to move the pen.</p>
-                            <p class="muted">Write-up coming soon.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>LiftAscend</h3>
-                            <p class="project-meta">2024 to 2025<br>Congressional App Challenge</p>
-                        </div>
-                        <div>
-                            <p>A powerlifting progress tracker with a real-time Firebase backend. It grew to 250+ users at its peak.</p>
-                            <p><a href="https://liftascend.web.app" target="_blank" rel="noopener">Visit liftascend.web.app</a></p>
-                        </div>
-                    </li>
-                </ul>
             </div>
         </section>
 
