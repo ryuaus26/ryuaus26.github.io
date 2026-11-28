@@ -32,12 +32,12 @@
         <section class="section article-head">
             <div class="wrap">
                 <a class="back" href="index.html#projects">All projects</a>
-                <h1>Building a robot with no prior experience</h1>
-                <p class="intro">A robot that spots litter with a depth camera, drives to it and picks it up on its own. It was my first engineering project: designed, built and coded solo, all self-taught. It is still in progress.</p>
+                <h1>Four prototypes. Zero prior experience.</h1>
+                <p class="intro">A robot that finds litter and picks it up by itself. My first engineering project: designed, built and coded solo, all self-taught. Still in progress.</p>
 
                 <dl class="facts">
                     <div><dt>Timeline</dt><dd>Sep 2023 to now, 4 prototypes so far</dd></div>
-                    <div><dt>Status</dt><dd>Prototype 4, Phase 1: new chassis and autonomous navigation</dd></div>
+                    <div><dt>Status</dt><dd>Building Prototype 4: a self-driving chassis</dd></div>
                     <div><dt>Role</dt><dd>Solo: design, build and code</dd></div>
                     <div><dt>Hardware</dt><dd>Jetson Nano, Arduino Mega, OAK-D Lite, RPLidar</dd></div>
                     <div><dt>Software</dt><dd>Python, YOLOv8, Fusion 360</dd></div>
@@ -57,26 +57,26 @@
         <section class="section" id="status">
             <div class="wrap">
                 <h2>Where it stands</h2>
-                <p class="measure">This project is not finished, and I don't yet have a video of the robot driving to an object and picking it up on its own. Here is what works, what doesn't, and what I'm doing about it.</p>
+                <p class="measure">No full pickup demo yet. Here's the honest status.</p>
                 <div class="three" style="margin-top: 1.75rem;">
                     <div>
                         <h3>Works today</h3>
                         <ul class="plain">
                             <li>Detects bottles, cups, cartons and cans with YOLOv8</li>
                             <li>Turns to center a detected object in the camera frame</li>
-                            <li>3D-printed intake and arm, tested on their own</li>
+                            <li>3D-printed intake and arm work on their own</li>
                         </ul>
                     </div>
                     <div>
                         <h3>Not working yet</h3>
                         <ul class="plain">
-                            <li>A complete run: find an object, drive to it and pick it up without help</li>
-                            <li>Autonomous navigation. Prototype 3 attempted it, but it didn't work.</li>
+                            <li>A full run: find, drive to and pick up an object without help</li>
+                            <li>Autonomous navigation. Prototype 3 tried and failed.</li>
                         </ul>
                     </div>
                     <div>
                         <h3>What I'm doing now</h3>
-                        <p>I'm building <a href="#prototype-4">Prototype 4</a> in phases. Phase 1 is a new chassis and getting it to navigate on its own. Pickup comes after that, and I'll add the full demo here when the robot can do it.</p>
+                        <p>Building <a href="#prototype-4">Prototype 4</a>: first a chassis that drives itself, then pickup. The full demo goes here when it works.</p>
                     </div>
                 </div>
             </div>
@@ -93,34 +93,34 @@
 
         <section class="section" id="how">
             <div class="wrap">
-                <h2>How it is designed to work</h2>
+                <h2>The plan: detect, center, collect</h2>
                 <ol class="steps">
-                    <li><h3>Detect</h3><p>A YOLOv8 model on the Jetson Nano finds bottles, cups, cartons and cans in the OAK-D Lite camera feed.</p></li>
-                    <li><h3>Center</h3><p>The robot turns in place until the object sits in the center of the camera frame.</p></li>
-                    <li><h3>Collect</h3><p>Depth gives the distance. Wheel-encoder odometry drives exactly that far, and the intake picks the item up.</p></li>
+                    <li><h3>Detect</h3><p>YOLOv8 on a Jetson Nano spots bottles, cups, cartons and cans in the camera feed.</p></li>
+                    <li><h3>Center</h3><p>The robot turns until the object is dead center in the frame.</p></li>
+                    <li><h3>Collect</h3><p>The depth camera measures the distance, the wheels drive exactly that far, and the intake grabs it.</p></li>
                 </ol>
             </div>
         </section>
 
         <section class="section stage" id="prototypes">
             <div class="wrap">
-                <p class="measure muted" style="margin-bottom: 2rem;">Three prototypes in about a year, and a fourth in progress. Each one fixed the biggest problem of the one before.</p>
+                <p class="measure muted" style="margin-bottom: 2rem;">Four prototypes so far. Each one fixed the biggest flaw of the last.</p>
                 <p class="stage-label">Prototype 1, September 2023</p>
                 <h2>Get it moving</h2>
-                <p class="measure">This prototype took the most time, as I was figuring out how to start building a robot by myself, and it came with many trials and errors. It took about 6 months to learn the basics. An Arduino Mega drives the motors and a Jetson Nano handles vision and decisions.</p>
+                <p class="measure">Six months of trial and error just to learn the basics. An Arduino Mega runs the motors and a Jetson Nano handles vision.</p>
                 <div class="two-col">
                     <div>
                         <h3>What went wrong</h3>
                         <ul class="plain">
-                            <li>Base too large; motion slow and unsteady</li>
-                            <li>Arm joints held with epoxy and superglue snapped under two heavy linear actuators (about 20 lb)</li>
+                            <li>Base too big: slow and wobbly</li>
+                            <li>Epoxy-and-superglue joints snapped under a 20 lb actuator arm</li>
                         </ul>
                     </div>
                     <div>
                         <h3>What I changed</h3>
                         <ul class="plain">
-                            <li>Switched to shaft couplers for solid motor-to-arm connections</li>
-                            <li>Dropped the heavy actuator arm and redesigned the whole robot for weight</li>
+                            <li>Shaft couplers for solid motor-to-arm joints</li>
+                            <li>Dropped the heavy arm and redesigned for weight</li>
                         </ul>
                     </div>
                 </div>
@@ -153,9 +153,9 @@
                 <h2>Smaller and lighter</h2>
                 <div class="two-col" style="align-items: start;">
                     <div>
-                        <p>I tore the first robot down and started over with a cleaner frame and two compartments: one for collected trash, one for the battery and electronics.</p>
-                        <p><strong>What went wrong:</strong> the arm motor sat in the RPLidar's field of view, so the robot could no longer scan its surroundings.</p>
-                        <p class="note"><strong>Lesson:</strong> I was only finding conflicts after parts were mounted. That pushed me to CAD.</p>
+                        <p>I tore it down and started over: a cleaner frame with one bay for trash and one for electronics.</p>
+                        <p><strong>What went wrong:</strong> the arm motor blocked the lidar, so the robot went blind to its surroundings.</p>
+                        <p class="note"><strong>Lesson:</strong> I kept finding problems only after mounting parts. That pushed me to CAD.</p>
                     </div>
                     <figure class="photo natural"><img src="images/img_2885-1.jpg" alt="Prototype 2 of the robot" loading="lazy"><figcaption>Prototype 2</figcaption></figure>
                 </div>
@@ -166,16 +166,16 @@
             <div class="wrap">
                 <p class="stage-label">Prototype 3, 2024</p>
                 <h2>Designed in CAD first</h2>
-                <p class="measure">I taught myself Fusion 360 and modeled every component before building, so problems like the LiDAR conflict showed up on screen instead of on the robot.</p>
+                <p class="measure">I taught myself Fusion 360 and modeled every part first, so problems showed up on screen instead of on the robot.</p>
                 <figure class="photo natural" style="margin-top: 1.5rem;"><img src="images/17f8a243-db8d-4138-b135-c8b8c4860f54.jpg" alt="CAD model of the full robot" width="1024" height="576" loading="lazy"><figcaption>Full robot modeled in Fusion 360</figcaption></figure>
                 <div class="two-col">
                     <div>
                         <h3>What CAD made possible</h3>
                         <ul class="plain">
-                            <li>Checked clearances and sensor sight lines before ordering parts</li>
-                            <li>3D-printed custom motor mounts, sensor brackets, cable clips and electronics housings</li>
-                            <li>Designed limit-switch brackets that stop the arm over-rotating. They fit on the first print.</li>
-                            <li>Tested intake ideas in cheap filament before committing to a design</li>
+                            <li>Checked clearances and sensor sight lines before buying parts</li>
+                            <li>3D-printed custom mounts, brackets, cable clips and housings</li>
+                            <li>Limit-switch brackets that stop the arm over-rotating fit on the first print</li>
+                            <li>Tested intake ideas in cheap filament first</li>
                         </ul>
                     </div>
                 </div>
@@ -207,24 +207,24 @@
         <section class="section stage" id="prototype-4">
             <div class="wrap">
                 <p class="stage-label">Prototype 4, Phase 1 &middot; In progress</p>
-                <h2>A new chassis built to navigate on its own</h2>
-                <p class="measure">Prototype 3 tried to navigate autonomously, and it didn't work. Instead of patching it, I'm starting Prototype 4 in phases. Phase 1 is a new robot chassis whose only job is to drive itself around reliably. The pickup hardware comes back once navigation works.</p>
+                <h2>Teaching it to drive itself</h2>
+                <p class="measure">Prototype 3 couldn't navigate on its own. Instead of patching it, I'm rebuilding in phases. Phase 1 has one job: a chassis that drives itself. Pickup comes back after.</p>
                 <figure class="photo natural" style="margin-top: 1.5rem;"><img src="images/prototype4-cad-iso.png" alt="Fusion 360 model of Prototype 4: a two-deck black chassis on two drive wheels and a caster, with a lidar on the top deck, a camera housing at the front, and the battery, power converter and controller boards on the lower deck" width="1262" height="834" loading="lazy"><figcaption>Prototype 4 chassis, modeled in Fusion 360</figcaption></figure>
                 <div class="two-col">
                     <div>
                         <h3>Phase 1 goal</h3>
                         <ul class="plain">
                             <li>Build the new chassis</li>
-                            <li>Get it to navigate a space autonomously, the step Prototype 3 couldn't do</li>
+                            <li>Navigate on its own, the step Prototype 3 couldn't do</li>
                         </ul>
                     </div>
                     <div>
                         <h3>What changed in the design</h3>
                         <ul class="plain">
-                            <li>Two-deck frame on standoffs: power and electronics below, sensors on top</li>
-                            <li>Lidar mounted on the top deck with a clear 360&deg; view, so nothing blocks the scan the way the arm motor did on Prototype 2</li>
-                            <li>Two-wheel differential drive with a caster, driven by two gear motors at the rear</li>
-                            <li>Dedicated spots for the battery, 12 V to 5 V converter, Arduino Mega and main computer, all planned in CAD first</li>
+                            <li>Two decks: power and electronics below, sensors on top</li>
+                            <li>Lidar up top with a clear 360&deg; view. Nothing blocks it this time.</li>
+                            <li>Differential drive: two rear gear motors plus a caster</li>
+                            <li>Every part, from battery to Arduino Mega, placed in CAD first</li>
                         </ul>
                     </div>
                 </div>
@@ -232,7 +232,7 @@
                     <figure class="photo natural"><img src="images/prototype4-cad-top.png" alt="Top view of Prototype 4 with the top deck hidden: battery and 12 V to 5 V converter at the front, lidar in the middle, main computer and Arduino Mega at the back between the wheels" width="1182" height="1106" loading="lazy"><figcaption>Top view: battery, converter, lidar and controllers laid out</figcaption></figure>
                     <figure class="photo natural"><img src="images/prototype4-cad-bottom.png" alt="Bottom view of Prototype 4 showing the two drive motors side by side at the rear and the caster mount near the front" width="1304" height="1264" loading="lazy"><figcaption>Bottom view: twin drive motors and caster</figcaption></figure>
                 </div>
-                <p class="note"><strong>Status:</strong> designed in CAD, build in progress. I'll post the first autonomous navigation test here when it runs.</p>
+                <p class="note"><strong>Status:</strong> designed in CAD, build underway. The first self-driving test goes here when it runs.</p>
             </div>
         </section>
 
@@ -241,9 +241,9 @@
                 <h2>Vision and targeting</h2>
                 <div class="two-col" style="align-items: start;">
                     <div>
-                        <p><strong>Model.</strong> YOLOv8 fine-tuned on COCO plus Roboflow images for four classes: water bottles, cups, cartons and cans. I dropped a "plastic" class because the intake only handles rigid objects.</p>
-                        <p><strong>Targeting.</strong> The OAK-D Lite gives color and depth. The robot rotates until the object at (x<sub>w</sub>, y<sub>w</sub>) lines up with the frame center (x<sub>c</sub>, y<sub>c</sub>), then drives forward z<sub>w</sub> using encoder odometry.</p>
-                        <p><strong>Training.</strong> Free Colab (T4) and Kaggle (P100) sessions kept dropping mid-run, so I moved to an H100 on Lambda Labs. Fine-tuning took over a month.</p>
+                        <p><strong>Model.</strong> YOLOv8 fine-tuned on COCO and Roboflow images for bottles, cups, cartons and cans. I cut a "plastic" class because the intake only grabs rigid objects.</p>
+                        <p><strong>Targeting.</strong> The OAK-D Lite gives color and depth. The robot rotates until the object at (x<sub>w</sub>, y<sub>w</sub>) lines up with the frame center (x<sub>c</sub>, y<sub>c</sub>), then drives forward z<sub>w</sub> on encoder odometry.</p>
+                        <p><strong>Training.</strong> Free Colab and Kaggle GPUs kept cutting out mid-run, so I moved to an H100 on Lambda Labs. Fine-tuning took over a month.</p>
                     </div>
                     <figure class="photo natural"><img src="images/capture-2.png" alt="Camera view with detected objects next to its depth map" width="631" height="629" loading="lazy"><figcaption>OAK-D Lite color and depth output</figcaption></figure>
                 </div>
@@ -270,9 +270,9 @@
                 <ul class="plain measure">
                     <li><strong>Design before you build.</strong> CAD and 3D printing turned days of rebuilding into minutes of edits.</li>
                     <li><strong>Integration is the hard part.</strong> Every new part changed what the others could do.</li>
-                    <li><strong>You can teach yourself a lot.</strong> With no mentor, I learned electronics, CAD and computer vision from documentation and YouTube.</li>
+                    <li><strong>You can teach yourself a lot.</strong> No mentor: electronics, CAD and computer vision all came from docs and YouTube.</li>
                 </ul>
-                <p class="measure" style="margin-top: 1.25rem;"><strong>Next:</strong> finish Prototype 4 Phase 1 so the robot navigates on its own, bring pickup back so it can complete a run without help, then add mapping so it can find and collect trash across an entire campus.</p>
+                <p class="measure" style="margin-top: 1.25rem;"><strong>Next:</strong> get Prototype 4 driving itself, bring pickup back, then add mapping so it can clean up an entire campus.</p>
                 <div class="actions">
                     <a class="btn btn-outline" href="index.html#projects">All projects</a>
                     <a class="btn btn-solid" href="mailto:yunryu1217@gmail.com">Email me</a>

@@ -41,8 +41,8 @@
         <section class="section article-head">
             <div class="wrap">
                 <a class="back" href="index.html#projects">All projects</a>
-                <h1>A robotic arm that writes out sign language</h1>
-                <p class="intro">A camera reads American Sign Language letters with a vision model I fine-tuned, and a 4-DOF arm writes each letter on paper with a pen. I derived the inverse kinematics by hand so the arm can reach any point on the page. I presented it at the Washington State Science and Engineering Fair.</p>
+                <h1>Sign a letter. Watch a robot write it.</h1>
+                <p class="intro">A camera reads American Sign Language letters, and a robotic arm I designed writes each one on paper. I derived the math by hand and presented it at the Washington State Science and Engineering Fair.</p>
 
                 <dl class="facts">
                     <div><dt>Timeline</dt><dd>2024 to 2025</dd></div>
@@ -75,7 +75,7 @@
         <section class="section" id="how">
             <div class="wrap">
                 <h2>How it works</h2>
-                <p class="measure" style="margin-bottom: 1.75rem;">The question I set out to answer: can a robotic arm, combining computer vision and inverse kinematics, accurately turn ASL into written text, so people who sign have another way to communicate in writing?</p>
+                <p class="measure" style="margin-bottom: 1.75rem;">The goal: give people who sign another way to communicate in writing.</p>
                 <ol class="steps">
                     <li><h3>Read the sign</h3><p>A YOLOv8 model watches the camera feed and classifies the hand shape as a letter of the ASL alphabet.</p></li>
                     <li><h3>Plan the strokes</h3><p>Each letter becomes a set of pen positions (x, y), plus when to press the pen down and when to lift it.</p></li>
@@ -89,13 +89,13 @@
                 <h2>The design</h2>
                 <div class="two-col" style="align-items: start;">
                     <div>
-                        <p>I modeled the arm in Fusion 360 before building it. It has four degrees of freedom:</p>
+                        <p>I modeled the arm in Fusion 360 before building it. Four joints:</p>
                         <ul class="plain">
                             <li><strong>Base</strong> (motor) rotates the arm toward the target: θ<sub>base</sub> = arctan(y / x)</li>
                             <li><strong>Shoulder</strong> and <strong>elbow</strong> (servos) set how far out and how high the pen is</li>
                             <li><strong>Pen joint</strong> (servo) keeps the pen perpendicular to the paper</li>
                         </ul>
-                        <p style="margin-top: 1rem;">Working in 3D, not just a flat x–y plane, is what lets the arm press the pen down with just enough force to draw and lift it off between strokes.</p>
+                        <p style="margin-top: 1rem;">Controlling height, not just x and y, lets the arm press the pen down to draw and lift it between strokes.</p>
                         <h3 style="font-size: 1.15rem; font-family: var(--body); margin: 1.5rem 0 0.4rem;">Design criteria</h3>
                         <ul class="plain">
                             <li>Pen tip within ±2 cm of the target point</li>
@@ -111,7 +111,7 @@
         <section class="section" id="electronics">
             <div class="wrap">
                 <h2>Electronics</h2>
-                <p class="measure">I drew the full wiring schematic in EasyEDA before building. A Jetson Nano runs the vision model on the camera feed, and an Arduino Mega 2560 drives the joints.</p>
+                <p class="measure">Wired on paper first, in EasyEDA. A Jetson Nano runs the vision model; an Arduino Mega drives the joints.</p>
                 <figure class="photo natural" style="margin-top: 1.5rem;"><img src="images/asl-arm-schematic.png" alt="EasyEDA wiring schematic: a 12 V battery feeding an L298N motor driver for the base motor and a 12 V to 5 V converter powering three servos and a Jetson Nano; an Arduino Mega 2560 sends PWM to the servos and motor driver and reads the base motor's encoder; the camera connects to the Jetson Nano over USB" width="1169" height="828" loading="lazy"><figcaption>Full wiring schematic, drawn in EasyEDA</figcaption></figure>
                 <div class="two-col" style="align-items: start;">
                     <div>
@@ -131,7 +131,7 @@
         <section class="section" id="ik">
             <div class="wrap">
                 <h2>Inverse kinematics</h2>
-                <p class="measure">Inverse kinematics answers the question: given where I want the pen, what angle should each joint be at? Looking at the arm from the side, the pen position splits into two triangles, and trigonometry solves each one.</p>
+                <p class="measure">The core problem: given where the pen should go, what angle does each joint need? From the side, the arm forms two triangles, and trigonometry solves both.</p>
                 <div class="two-col" style="align-items: start;">
                     <figure class="photo natural"><img src="images/asl-arm-ik-triangles.png" alt="Side-view diagram of the arm as two triangles: a right triangle with legs r1, r2 and hypotenuse r3, and a triangle with sides L1, L2 and r3, with angles phi1, phi2, phi3, theta1 and theta2 marked" width="1577" height="1230" loading="lazy"><figcaption>The two triangles in the side view. L<sub>1</sub> and L<sub>2</sub> are the link lengths, h<sub>0</sub> is the base height and Z<sub>0</sub> is the pen height.</figcaption></figure>
                     <div>
@@ -158,9 +158,9 @@
                 <h2>Smooth servo motion</h2>
                 <div class="two-col" style="align-items: start;">
                     <div>
-                        <p>Jumping a servo straight to a new angle makes the pen jerk and smear. Instead, every move follows an easing curve that speeds up gently and slows down gently:</p>
+                        <p>Snap a servo straight to a new angle and the pen jerks and smears. So every move eases in and out:</p>
                         <p class="eq" style="margin: 1rem 0;">F(t) = 6t⁵ − 15t⁴ + 10t³</p>
-                        <p>Its first and second derivatives are zero at both t = 0 and t = 1, so each move starts and stops with almost no jerk. That puts less stress on the arm and makes strokes more precise.</p>
+                        <p>Its first and second derivatives are zero at both ends, so moves start and stop smoothly. Less stress on the arm, cleaner strokes.</p>
                     </div>
                     <figure class="photo natural"><img src="images/asl-arm-easing.png" alt="Two graphs comparing linear and eased motion: position over time, where the eased curve is S-shaped, and speed over time, where eased speed rises and falls smoothly instead of staying flat" width="793" height="996" loading="lazy"><figcaption>Linear vs. eased servo position (top) and speed (bottom), plotted in Python.</figcaption></figure>
                 </div>
@@ -175,7 +175,7 @@
                     <div><p class="stat">1,224</p><p>labeled images of ASL letters: 1,002 train, 144 validation, 72 test</p></div>
                     <div><p class="stat">50</p><p>epochs of fine-tuning from YOLOv8's pre-trained weights</p></div>
                 </div>
-                <p class="measure">Starting from pre-trained weights meant the model already knew what hands and edges look like, so it only needed 50 epochs to learn the alphabet. It detects signs in real time with little lag.</p>
+                <p class="measure">Starting from pre-trained weights, the model learned the alphabet in just 50 epochs, and it reads signs in real time.</p>
                 <div class="media-grid">
                     <figure class="photo natural"><img src="images/asl-arm-detections.jpg" alt="Grid of validation images showing hands making ASL letters, each with a colored bounding box and class label" width="852" height="852" loading="lazy"><figcaption>Labeled ASL letters from the dataset</figcaption></figure>
                     <figure class="photo natural"><img src="images/asl-arm-training.png" alt="Ten YOLOv8 training charts: box, class and DFL losses falling for training and validation, and precision, recall, mAP50 and mAP50-95 rising toward about 0.9" width="1574" height="787" loading="lazy"><figcaption>Training curves: losses fall and precision, recall and mAP level off near 0.9</figcaption></figure>
